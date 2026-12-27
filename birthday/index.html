@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASHER | THE CHAMPIONSHIP</title>
+<title>ASHER | Championship Night</title>
 
 <style>
 * {
@@ -22,110 +22,314 @@ body {
 
 .arena {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at top, #612080 0%, transparent 55%),
-    radial-gradient(ellipse at bottom, #57121f 0%, transparent 55%),
-    #08060e;
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 25px;
-  position: relative;
+  padding: 35px 18px;
+  background:
+    radial-gradient(ellipse at 50% 15%, #7834a0 0%, transparent 40%),
+    linear-gradient(180deg, #12091e, #08060e 75%);
 }
 
+.arena::before,
+.arena::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 65%;
+  width: 4px;
+  background: #ff4d9d;
+  opacity: .6;
+  filter: blur(12px);
+}
+
+.arena::before { left: 12%; }
+.arena::after { right: 12%; }
+
 .content {
-  max-width: 600px;
   width: 100%;
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
 }
 
 .tag {
-  color: #ff557e;
+  color: #ff70b5;
+  font-size: 10px;
   letter-spacing: 5px;
-  font-size: 11px;
   font-weight: bold;
 }
 
 h1 {
-  font-size: clamp(55px, 15vw, 105px);
-  font-weight: 900;
-  letter-spacing: -5px;
-  margin: 20px 0 5px;
-  background: linear-gradient(90deg,#fff,#db9cff,#ff557e);
+  font-size: clamp(65px, 17vw, 115px);
+  letter-spacing: -6px;
+  margin: 15px 0 0;
+  font-weight: 1000;
+  background: linear-gradient(90deg, white, #d8a2ff, #ff4d91);
   -webkit-background-clip: text;
   color: transparent;
+  text-shadow: 0 0 35px #a43de455;
 }
 
 .subtitle {
-  color: #d4c1e2;
   letter-spacing: 4px;
-  font-size: 12px;
+  font-size: 11px;
+  color: #d8b9eb;
 }
 
-.scoreboard {
+.court {
+  height: 260px;
+  position: relative;
+  margin: 25px auto;
+  overflow: hidden;
+  border-radius: 12px;
   border: 1px solid #a94be5;
-  background: #170d25cc;
-  padding: 22px;
-  margin: 35px 0;
-  border-radius: 15px;
-  box-shadow: 0 0 35px #8629bb55;
+  background:
+    radial-gradient(ellipse at center, #b3488c55, transparent 55%),
+    linear-gradient(180deg, #35153d, #170c20 70%, #08060e);
+  box-shadow: 0 0 35px #9b35d655;
 }
 
-.scoreboard h2 {
-  color: #ff557e;
-  font-size: 13px;
+.court::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 2px solid #f2a1d477;
+  border-radius: 50%;
+  bottom: -85px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 65px;
+  background: repeating-linear-gradient(
+    90deg,
+    #542044,
+    #542044 35px,
+    #6b2b50 36px,
+    #6b2b50 70px
+  );
+  border-top: 2px solid #ff9acb;
+  transform: perspective(150px) rotateX(10deg);
+}
+
+.spotlight {
+  position: absolute;
+  top: -25px;
+  width: 100px;
+  height: 220px;
+  background: linear-gradient(
+    180deg,
+    #ffffff44,
+    transparent
+  );
+  filter: blur(18px);
+}
+
+.light1 { left: 18%; transform: rotate(15deg); }
+.light2 { right: 18%; transform: rotate(-15deg); }
+
+.player {
+  position: absolute;
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 105px;
+  height: 175px;
+  animation: entrance 3s ease-in-out infinite alternate;
+}
+
+.head {
+  position: absolute;
+  width: 39px;
+  height: 44px;
+  background: #965c3e;
+  border-radius: 45% 45% 40% 40%;
+  top: 0;
+  left: 33px;
+  border: 3px solid #291321;
+}
+
+.hair {
+  position: absolute;
+  width: 40px;
+  height: 15px;
+  background: #171015;
+  top: -3px;
+  left: 33px;
+  border-radius: 50% 50% 20% 20%;
+  z-index: 2;
+}
+
+.body {
+  position: absolute;
+  top: 42px;
+  left: 21px;
+  width: 64px;
+  height: 82px;
+  background: linear-gradient(100deg, #c72b69, #641c87);
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+  border: 2px solid white;
+}
+
+.body::after {
+  content: "24";
+  position: absolute;
+  top: 17px;
+  left: 13px;
+  font-size: 29px;
+  font-weight: 900;
+  color: white;
+}
+
+.arm {
+  position: absolute;
+  width: 18px;
+  height: 75px;
+  background: #965c3e;
+  border-radius: 20px;
+  top: 49px;
+}
+
+.arm.left {
+  left: 9px;
+  transform: rotate(20deg);
+}
+
+.arm.right {
+  right: 6px;
+  transform: rotate(-20deg);
+}
+
+.shorts {
+  position: absolute;
+  top: 120px;
+  left: 25px;
+  width: 57px;
+  height: 30px;
+  background: #8d246c;
+}
+
+.leg {
+  position: absolute;
+  top: 147px;
+  width: 19px;
+  height: 30px;
+  background: #965c3e;
+  border-radius: 8px;
+}
+
+.leg.left { left: 29px; }
+.leg.right { right: 29px; }
+
+.ball {
+  position: absolute;
+  right: 16%;
+  bottom: 47px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e97832;
+  border: 3px solid #542315;
+  box-shadow: 0 0 15px #ff8a38;
+  animation: bounce 1s infinite alternate;
+}
+
+.ball::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-left: 2px solid #542315;
+  border-right: 2px solid #542315;
+  border-radius: 50%;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-35px) rotate(180deg); }
+}
+
+@keyframes entrance {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, -7px); }
+}
+
+.player-label {
+  position: absolute;
+  top: 12px;
+  width: 100%;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #ffc1df;
+}
+
+.profile {
+  background: #190e25;
+  border: 1px solid #9b42c8;
+  padding: 22px 12px;
+  border-radius: 15px;
+  margin: 25px 0;
+}
+
+.profile h2 {
+  font-size: 12px;
+  color: #ff70b5;
   letter-spacing: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .stats {
   display: flex;
   justify-content: space-around;
-  gap: 10px;
+  gap: 5px;
 }
 
 .stat strong {
   display: block;
   font-size: 25px;
-  color: white;
 }
 
 .stat span {
-  color: #c7a8df;
   font-size: 9px;
+  color: #c7a8df;
   letter-spacing: 1px;
 }
 
 .enter {
   border: none;
-  padding: 17px 35px;
   border-radius: 50px;
+  padding: 17px 35px;
+  background: linear-gradient(100deg,#a535e5,#e52c70);
   color: white;
-  background: linear-gradient(100deg,#9d37e8,#e52c6b);
   font-weight: bold;
   letter-spacing: 2px;
-  font-size: 12px;
   cursor: pointer;
-}
-
-.enter:active {
-  transform: scale(.96);
-}
-
-.footer {
-  margin-top: 35px;
-  color: #9c83aa;
-  font-size: 10px;
-  letter-spacing: 2px;
 }
 
 #message {
   display: none;
-  margin-top: 25px;
-  padding: 20px;
+  background: #261334;
+  border: 1px solid #bd65ef;
+  padding: 22px;
+  margin-top: 20px;
   border-radius: 12px;
-  background: #25132f;
-  border: 1px solid #a94be5;
+  line-height: 1.8;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 9px;
+  color: #a98bbd;
+  letter-spacing: 2px;
 }
 
 </style>
@@ -134,49 +338,70 @@ h1 {
 <body>
 
 <section class="arena">
-  <div class="content">
+<div class="content">
 
-    <p class="tag">WELCOME TO THE BIG GAME</p>
+<p class="tag">WELCOME TO THE BIG GAME</p>
 
-    <h1>ASHER</h1>
+<h1>ASHER</h1>
+<p class="subtitle">THE CHAMPIONSHIP EDITION</p>
 
-    <p class="subtitle">THE CHAMPIONSHIP EDITION</p>
+<div class="court">
+  <div class="spotlight light1"></div>
+  <div class="spotlight light2"></div>
 
-    <div class="scoreboard">
-      <h2>PLAYER PROFILE</h2>
+  <p class="player-label">PLAYER 24 · THE MAIN EVENT</p>
 
-      <div class="stats">
-        <div class="stat">
-          <strong>24</strong>
-          <span>JERSEY</span>
-        </div>
-
-        <div class="stat">
-          <strong>99</strong>
-          <span>VIBES</span>
-        </div>
-
-        <div class="stat">
-          <strong>∞</strong>
-          <span>POTENTIAL</span>
-        </div>
-      </div>
-    </div>
-
-    <button class="enter" onclick="enterArena()">
-      ENTER THE ARENA →
-    </button>
-
-    <div id="message">
-      <h2>THE GAME IS ON! 🏀</h2>
-      <p>Tonight, the spotlight belongs to ASHER.</p>
-    </div>
-
-    <p class="footer">
-      ONE PLAYER. ONE SPECIAL DAY. ONE LEGEND.
-    </p>
-
+  <div class="player">
+    <div class="hair"></div>
+    <div class="head"></div>
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="body"></div>
+    <div class="shorts"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
   </div>
+
+  <div class="ball"></div>
+  <div class="floor"></div>
+</div>
+
+<div class="profile">
+  <h2>PLAYER PROFILE</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>24</strong>
+      <span>JERSEY</span>
+    </div>
+
+    <div class="stat">
+      <strong>99</strong>
+      <span>VIBES</span>
+    </div>
+
+    <div class="stat">
+      <strong>∞</strong>
+      <span>POTENTIAL</span>
+    </div>
+  </div>
+</div>
+
+<button class="enter" onclick="enterArena()">
+  ENTER THE ARENA →
+</button>
+
+<div id="message">
+  <h2>THE GAME IS ON! 🏀</h2>
+  <p>Tonight, the spotlight belongs to ASHER.</p>
+  <p>Welcome to your championship night.</p>
+</div>
+
+<p class="footer">
+ONE PLAYER. ONE SPECIAL DAY. ONE LEGEND.
+</p>
+
+</div>
 </section>
 
 <script>
