@@ -99,19 +99,19 @@ video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
 <script>
 const $=id=>document.getElementById(id);
 /* ===== YOUR FILES: put a file name or link between the quotes ===== */
-const DOCUMENTARY='';            /* e.g. 'documentary.mp4' */
+const DOCUMENTARY='Bsfdoc.mp4';
 const MIXTAPE='';                /* e.g. 'mixtape.mp3' */
-const HIS_PHOTOS=['','','',''];  /* e.g. 'his1.jpg' */
-const M={"arena": "arena.jpg", "you": "you.jpg", "face": "face.jpg", "hat": "hat.png", "song": "song.mp3"};
+const HIS_PHOTOS=['Him1.jpg','Him2.jpg','Him3.jpg'];
+const M={arena:'arena.jpg',you:'arise.jpg',face:'Him1.jpg',hat:'Hat.webp',song:'Carti.mp3'};
 
 $('vip').src=M.you; $('hat').src=M.hat;
 
 /* Arena and big screen */
-const bg=$('bg').getContext('2d'), load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
+const bg=$('bg').getContext('2d'), load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
 Promise.all([load(M.arena),load(M.face)]).then(([arena,face])=>{
   bg.scale(1.5,1.5);
-  bg.drawImage(arena,0,0,1000,1250);
-  bg.drawImage(face,337,42,148,166);
+  if(arena) bg.drawImage(arena,0,0,1000,1250);
+  if(face){ const k=Math.max(148/face.width,166/face.height), w=148/k, h=166/k; bg.drawImage(face,(face.width-w)/2,(face.height-h)*.15,w,h,337,42,148,166); }
   bg.textAlign='center';bg.fillStyle='#ff3d9a';bg.font='900 100px Arial';bg.fillText('24',575,135);
   bg.fillStyle='#fff';bg.font='italic 900 44px Arial';bg.fillText('Asher',575,190);
   /* purple and red #24 banner */
@@ -197,7 +197,7 @@ function player(){
   /* head from behind */
   for(const d of [-1,1]) limb(X(d*.058),Y(.915),X(d*.06),Y(.9),L(.022),L(.018),SKIN,SHADE);
   limb(X(0),Y(.93),X(0),Y(.9),L(.122),L(.102),'#1c1310','#050303');
-  if(holding&&capImg.complete){const h=hand();pl.drawImage(capImg,h.x-L(.06),h.y,L(.12),L(.12)*capImg.height/capImg.width);}
+  if(holding&&capImg.complete&&capImg.naturalWidth){const h=hand();pl.drawImage(capImg,h.x-L(.06),h.y,L(.12),L(.12)*capImg.height/capImg.width);}
 }
 (function run(t=0){
   if(move){
@@ -211,6 +211,7 @@ function player(){
 
 /* Hat: the player walks over and hands the cap to me */
 let given=false,busy=false;
+/* where the cap lands on my picture: change left and top to move it */
 const AT_ME={left:'71.8%',top:'59%',width:'9%',height:'4.6%'};
 $('handover').onclick=async()=>{
   if(busy||move||!seen) return; busy=true;
@@ -276,7 +277,6 @@ function unlock(id){ $(id).classList.remove('locked'); setTimeout(()=>$(id).scro
 const quiz=[
  {q:'A sport we love',a:'Basketball',hint:'one word'},
  {q:'The day we became best friends',a:'21 11 26',hint:'dd mm yy'},
- {q:'First thing you said to me',a:'Ndonakirwa newe',hint:'your answer'},
  {q:'My bsf emojis',a:'🩵🥶',hint:'emojis'}
 ];
 const clean=v=>v.toLowerCase().replace(/[\s\/.\-\uFE0F]/g,'');
@@ -309,7 +309,7 @@ function booth(){
   video.pause(); audio.pause(); unlock('boothBox');
   if(mixtape){ play(mixtape); $('mmsg').textContent='🎧 Mixtape playing'; }
 }
-video.onended=booth; $('next').onclick=booth;
+video.onended=booth; video.onerror=()=>{ $('vmsg').textContent='Video not found.'; $('next').hidden=false; }; $('next').onclick=booth;
 $('mfile').onchange=e=>{ if(e.target.files[0]){ mixtape=URL.createObjectURL(e.target.files[0]); play(mixtape); $('mmsg').textContent='🎧 Mixtape playing'; } };
 HIS_PHOTOS.forEach((src,i)=>{
   const l=document.createElement('label'); l.className='ph';
