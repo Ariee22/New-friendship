@@ -34,7 +34,6 @@ input[type=file]{display:none}
 .lock{display:none;color:#bbb}
 .locked .lock{display:block}
 .answer{width:65%;padding:10px;border-radius:8px;border:2px solid #8b3dff;background:#000;color:#fff;font-size:16px;text-align:center}
-video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ph{aspect-ratio:3/4;border:2px dashed #fff8;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:800}
 .ph img{width:100%;height:100%;object-fit:contain}
@@ -80,18 +79,15 @@ video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
   <section id="docBox" class="locked">
     <h2>🎬 Friendship documentary</h2>
     <div class="card"><p class="lock">🔒 Answer the quiz to unlock</p>
-      <div class="body"><video id="video" controls playsinline></video>
-        <p id="vmsg">Your video goes here.</p>
-        <label class="pick">Add video<input type="file" accept="video/*" id="vfile"></label>
+      <div class="body"><img id="docImg" alt="Friendship documentary" style="width:100%;border-radius:8px;display:block">
+        <p id="vmsg"></p>
         <button id="next">Continue to photo booth</button></div></div>
   </section>
 
   <section id="boothBox" class="locked">
     <h2>📸 Photo booth</h2>
-    <div class="card"><p class="lock">🔒 Watch the documentary to unlock</p>
-      <div class="body"><div class="grid" id="booth"></div>
-        <p id="mmsg">Your mixtape goes here.</p>
-        <label class="pick">Add mixtape<input type="file" accept="audio/*" id="mfile"></label></div></div>
+    <div class="card"><p class="lock">🔒 See the documentary to unlock</p>
+      <div class="body"><div class="grid" id="booth"></div></div></div>
   </section>
 </main>
 <audio id="audio" loop></audio>
@@ -99,17 +95,17 @@ video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
 <script>
 const $=id=>document.getElementById(id);
 /* ===== YOUR FILES: put a file name or link between the quotes ===== */
-const DOCUMENTARY='Bsfdoc.mp4';
+const DOCUMENTARY='Bsfdoc.jpg';
 const HIS_PHOTOS=['Him1.jpg','Him2.jpg','Him3.jpg'];
-const M={arena:'Arena.jpg',you:'ariee.jpg',face:'Him1.jpg',hat:'Hat.webp',song:'Carti.mp3'};
+const M={arena:'Arena.jpg',you:'Me.jpg',face:'Him1.jpg',hat:'Hat.webp',song:'Carti.mp3'};
 
 $('vip').src=M.you; $('hat').src=M.hat;
 
 /* Arena and big screen */
 const bg=$('bg').getContext('2d'), load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
-Promise.all([load(M.Arena),load(M.face)]).then(([Arena,face])=>{
+Promise.all([load(M.arena),load(M.face)]).then(([arena,face])=>{
   bg.scale(1.5,1.5);
-  if(Arena) bg.drawImage(arena,0,0,1000,1250);
+  if(arena) bg.drawImage(arena,0,0,1000,1250);
   if(face){ const k=Math.max(148/face.width,166/face.height), w=148/k, h=166/k; bg.drawImage(face,(face.width-w)/2,(face.height-h)*.15,w,h,337,42,148,166); }
   bg.textAlign='center';bg.fillStyle='#ff3d9a';bg.font='900 100px Arial';bg.fillText('24',575,135);
   bg.fillStyle='#fff';bg.font='italic 900 44px Arial';bg.fillText('Asher',575,190);
@@ -297,19 +293,11 @@ function ask(note=''){
 }
 ask();
 
-/* Documentary, then photo booth with mixtape */
-const video=$('video');
-if(DOCUMENTARY){ video.src=DOCUMENTARY; $('vmsg').textContent=''; $('next').hidden=true; }
-$('vfile').onchange=e=>{ if(e.target.files[0]){ video.src=URL.createObjectURL(e.target.files[0]); $('vmsg').textContent=''; $('next').hidden=true; } };
-video.onplay=()=>audio.pause();
-let mixtape=MIXTAPE;
-function booth(){
-  if(!$('boothBox').classList.contains('locked')) return;
-  video.pause(); audio.pause(); unlock('boothBox');
-  if(mixtape){ play(mixtape); $('mmsg').textContent='🎧 Mixtape playing'; }
-}
-video.onended=booth; video.onerror=()=>{ $('vmsg').textContent='Video not found.'; $('next').hidden=false; }; $('next').onclick=booth;
-$('mfile').onchange=e=>{ if(e.target.files[0]){ mixtape=URL.createObjectURL(e.target.files[0]); play(mixtape); $('mmsg').textContent='🎧 Mixtape playing'; } };
+/* Documentary picture, then photo booth */
+const docImg=$('docImg');
+docImg.onerror=()=>{ $('vmsg').textContent='Bsfdoc.jpg not found.'; };
+docImg.src=DOCUMENTARY;
+$('next').onclick=()=>{ if($('boothBox').classList.contains('locked')) unlock('boothBox'); };
 HIS_PHOTOS.forEach((src,i)=>{
   const l=document.createElement('label'); l.className='ph';
   l.innerHTML=src?`<img src="${src}" alt="">`:`<span>His photo ${i+1}</span>`;
