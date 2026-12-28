@@ -100,17 +100,16 @@ video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
 const $=id=>document.getElementById(id);
 /* ===== YOUR FILES: put a file name or link between the quotes ===== */
 const DOCUMENTARY='Bsfdoc.mp4';
-const MIXTAPE='';                /* e.g. 'mixtape.mp3' */
 const HIS_PHOTOS=['Him1.jpg','Him2.jpg','Him3.jpg'];
-const M={arena:'arena.jpg',you:'arise.jpg',face:'Him1.jpg',hat:'Hat.webp',song:'Carti.mp3'};
+const M={arena:'Arena.jpg',you:'ariee.jpg',face:'Him1.jpg',hat:'Hat.webp',song:'Carti.mp3'};
 
 $('vip').src=M.you; $('hat').src=M.hat;
 
 /* Arena and big screen */
 const bg=$('bg').getContext('2d'), load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
-Promise.all([load(M.arena),load(M.face)]).then(([arena,face])=>{
+Promise.all([load(M.Arena),load(M.face)]).then(([Arena,face])=>{
   bg.scale(1.5,1.5);
-  if(arena) bg.drawImage(arena,0,0,1000,1250);
+  if(Arena) bg.drawImage(arena,0,0,1000,1250);
   if(face){ const k=Math.max(148/face.width,166/face.height), w=148/k, h=166/k; bg.drawImage(face,(face.width-w)/2,(face.height-h)*.15,w,h,337,42,148,166); }
   bg.textAlign='center';bg.fillStyle='#ff3d9a';bg.font='900 100px Arial';bg.fillText('24',575,135);
   bg.fillStyle='#fff';bg.font='italic 900 44px Arial';bg.fillText('Asher',575,190);
