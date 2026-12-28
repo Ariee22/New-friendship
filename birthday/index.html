@@ -1,406 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASHER — The Championship Edition</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #090612;
-      --bg-card: rgba(18, 12, 34, 0.88);
-      --pink: #ff2a85;
-      --pink-glow: rgba(255, 42, 133, 0.65);
-      --purple: #7c3aed;
-      --purple-deep: #241042;
-      --gold: #fbbf24;
-      --text-main: #ffffff;
-      --text-muted: #c4b5fd;
-      --border-neon: rgba(255, 42, 133, 0.45);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asher Championship</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08060d;color:#fff;font-family:system-ui,Arial,sans-serif;text-align:center;padding:0 10px 30px}
+main{max-width:720px;margin:auto}
+button,.pick{background:linear-gradient(90deg,#8b3dff,#ff3d9a);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:800;font-size:14px;display:inline-block;margin:5px;cursor:pointer}
+h1{color:#ff3d9a;font-style:italic;margin:6px 0 10px}
+h2{font-size:15px;letter-spacing:3px;text-transform:uppercase;margin:26px 0 8px}
+input[type=file]{display:none}
+#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 30%,#2a1450,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.bug{display:flex;justify-content:center;margin:10px 0;font-weight:900}
+.bug div{background:#15101f;padding:8px 14px}
+.bug .live{background:#e0143c}
+#stage{position:relative;aspect-ratio:4/5;container-type:inline-size;border:3px solid #8b3dff;border-radius:12px;overflow:hidden}
+#bg,#fx,#pl{position:absolute;inset:0;width:100%;height:100%}
+#pl{pointer-events:none;z-index:2}
+#fx{z-index:5;touch-action:none}
+#asher{position:absolute;left:6%;bottom:4%;width:42%;height:72%;object-fit:contain;object-position:bottom;transform-origin:50% 100%;filter:drop-shadow(0 0 10px #b77bff99);opacity:0}
+#vip{position:absolute;left:62%;top:58%;width:34%;height:36%;object-fit:cover;border:3px solid #ff3d9a;border-radius:10px}
+.tag{position:absolute;left:62%;width:34%;top:94.6%;font-weight:800;font-size:2.8cqw;background:#000c;border-radius:6px;padding:3px}
+#hat{position:absolute;left:16%;top:40%;width:15%;height:10%;object-fit:contain;z-index:3;opacity:0}
+#shade,#banner,.smoke{position:absolute;pointer-events:none;opacity:0}
+#shade{inset:0;background:#000}
+.smoke{width:45%;height:22%;bottom:0;border-radius:50%;background:#e9d5ff;filter:blur(28px);z-index:2}
+#banner{left:0;right:0;top:28%;font:italic 900 7cqw Arial;background:linear-gradient(90deg,transparent,#6a1fc2 20%,#c4122f 80%,transparent);padding:6px;z-index:4}
+.bit{position:absolute;top:-3%;width:7px;height:11px;z-index:4;pointer-events:none}
+.card{background:#15101f;border-radius:12px;padding:12px;border-top:4px solid #ff3d9a}
+.locked .body{display:none}
+.lock{display:none;color:#bbb}
+.locked .lock{display:block}
+.answer{width:65%;padding:10px;border-radius:8px;border:2px solid #8b3dff;background:#000;color:#fff;font-size:16px;text-align:center}
+video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph{aspect-ratio:3/4;border:2px dashed #fff8;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:800}
+.ph img{width:100%;height:100%;object-fit:contain}
+#clock{font:900 46px monospace}
+</style>
+</head>
+<body>
+<div id="intro">
+  <h1 style="font-size:38px">👑 ASHER</h1>
+  <p><b>THE CHAMPIONSHIP EDITION</b><br><br>Happy Birthday, Asher ♡<br>One player. One special day.</p>
+  <button id="enter">ENTER THE ARENA</button>
+</div>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<main>
+  <div class="bug"><div class="live">● LIVE</div><div>ASHER <span id="score">0</span>/10</div><div>#24</div></div>
+  <h1>Happy Birthday Asher ♡</h1>
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 50% 15%, rgba(124, 58, 237, 0.35), transparent 55%),
-        radial-gradient(circle at 15% 60%, rgba(255, 42, 133, 0.22), transparent 45%),
-        linear-gradient(180deg, rgba(9, 6, 18, 0.72) 0%, rgba(9, 6, 18, 0.94) 100%),
-        url('arena-bg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-    }
+  <div id="stage">
+    <canvas id="bg" width="1500" height="1875"></canvas>
+    <img id="vip" alt="Me, courtside">
+    <div class="tag">COURTSIDE VIP ♡</div>
+    <div id="shade"></div>
+    <div class="smoke" style="left:-8%"></div><div class="smoke" style="left:22%"></div>
+    <canvas id="pl" width="1000" height="1250"></canvas>
+    <img id="hat" alt="Cap">
+    <div id="banner">ASHER IS HERE!</div>
+    <canvas id="fx" width="1000" height="1250"></canvas>
+  </div>
+  <p id="msg">Swipe the ball up into the hoop. Score 10 to unlock the quiz.</p>
+  <button id="handover">Hand over the cap</button><button id="mute">🔊</button>
 
-    /* ================= SPLASH SCREEN ================= */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at center, rgba(124, 58, 237, 0.45), rgba(9, 6, 18, 0.97) 75%),
-        url('arena-bg.jpg') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
+  <h2>Perfect timing</h2>
+  <div id="clock">0.00</div>
+  <button id="timer">START</button>
+  <p id="tmsg">Stop the clock at exactly 5.00.</p>
 
-    #splash-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+  <section id="quizBox" class="locked">
+    <h2>🏆 Bestie quiz</h2>
+    <div class="card"><p class="lock">🔒 Score 10 points to unlock</p>
+      <div class="body"><p id="q"></p><div id="opts"></div></div></div>
+  </section>
 
-    .crown-icon {
-      font-size: 3rem;
-      filter: drop-shadow(0 0 16px var(--pink));
-      margin-bottom: 8px;
-      animation: float 2.8s ease-in-out infinite;
-    }
+  <section id="docBox" class="locked">
+    <h2>🎬 Friendship documentary</h2>
+    <div class="card"><p class="lock">🔒 Answer the quiz to unlock</p>
+      <div class="body"><video id="video" controls playsinline></video>
+        <p id="vmsg">Your video goes here.</p>
+        <label class="pick">Add video<input type="file" accept="video/*" id="vfile"></label>
+        <button id="next">Continue to photo booth</button></div></div>
+  </section>
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+  <section id="boothBox" class="locked">
+    <h2>📸 Photo booth</h2>
+    <div class="card"><p class="lock">🔒 Watch the documentary to unlock</p>
+      <div class="body"><div class="grid" id="booth"></div>
+        <p id="mmsg">Your mixtape goes here.</p>
+        <label class="pick">Add mixtape<input type="file" accept="audio/*" id="mfile"></label></div></div>
+  </section>
+</main>
+<audio id="audio" loop></audio>
 
-    .hero-title {
-      font-family: 'Permanent Marker', cursive;
-      font-size: clamp(3.5rem, 10vw, 6.5rem);
-      color: var(--pink);
-      text-shadow: 0 0 25px var(--pink-glow), 0 4px 0 #3b0764;
-      letter-spacing: 4px;
-      line-height: 1;
-    }
+<script>
+const $=id=>document.getElementById(id);
+/* ===== YOUR FILES: put a file name or link between the quotes ===== */
+const DOCUMENTARY='';            /* e.g. 'documentary.mp4' */
+const MIXTAPE='';                /* e.g. 'mixtape.mp3' */
+const HIS_PHOTOS=['','','',''];  /* e.g. 'his1.jpg' */
+const M={"arena": "arena.jpg", "you": "you.jpg", "face": "face.jpg", "hat": "hat.png", "song": "song.mp3"};
 
-    .edition-badge {
-      margin-top: 8px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      font-size: clamp(0.85rem, 2.2vw, 1.15rem);
-      color: #fff;
-      text-transform: uppercase;
-    }
+$('vip').src=M.you; $('hat').src=M.hat;
 
-    .splash-sub {
-      margin-top: 18px;
-      font-size: 1.1rem;
-      color: var(--text-muted);
-    }
+/* Arena and big screen */
+const bg=$('bg').getContext('2d'), load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
+Promise.all([load(M.arena),load(M.face)]).then(([arena,face])=>{
+  bg.scale(1.5,1.5);
+  bg.drawImage(arena,0,0,1000,1250);
+  bg.drawImage(face,337,42,148,166);
+  bg.textAlign='center';bg.fillStyle='#ff3d9a';bg.font='900 100px Arial';bg.fillText('24',575,135);
+  bg.fillStyle='#fff';bg.font='italic 900 44px Arial';bg.fillText('Asher',575,190);
+  /* purple and red #24 banner */
+  bg.translate(140,45);
+  const f=bg.createLinearGradient(0,0,0,210);f.addColorStop(0,'#6a1fc2');f.addColorStop(1,'#c4122f');
+  bg.beginPath();bg.moveTo(-62,10);bg.lineTo(-30,10);bg.quadraticCurveTo(0,55,30,10);bg.lineTo(62,10);bg.quadraticCurveTo(55,70,88,85);
+  bg.lineTo(80,215);bg.lineTo(-80,215);bg.lineTo(-88,85);bg.quadraticCurveTo(-55,70,-62,10);bg.closePath();
+  bg.fillStyle=f;bg.fill();bg.strokeStyle='#fff';bg.lineWidth=5;bg.stroke();
+  bg.fillStyle='#fff';bg.font='900 36px Arial';bg.fillText('ASHER',0,95);bg.font='900 90px Arial';bg.fillText('24',0,188);
+});
 
-    .splash-sub strong {
-      color: #fff;
-      display: block;
-      margin-top: 6px;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+/* Music */
+const audio=$('audio'); let muted=false;
+const play=src=>{audio.src=src;audio.muted=muted;audio.play().catch(()=>{});};
+$('mute').onclick=()=>{muted=!muted;audio.muted=muted;$('mute').textContent=muted?'🔇':'🔊';};
 
-    .btn-primary {
-      margin-top: 32px;
-      padding: 16px 38px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #fff;
-      background: linear-gradient(135deg, var(--pink), #b81d65);
-      border: 2px solid #ff7ab8;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 0 28px var(--pink-glow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+/* Entrance: lights out, smoke, camera flashes, reveal */
+function confetti(){
+  for(let i=0;i<70;i++){
+    const b=document.createElement('i'); b.className='bit';
+    b.style.left=Math.random()*100+'%'; b.style.background=['#8b3dff','#ff3d9a','#e0143c','#fff'][i%4];
+    $('stage').append(b);
+    b.animate([{transform:'none'},{transform:`translate(${Math.random()*60-30}px,${$('stage').clientHeight}px) rotate(${Math.random()*900}deg)`}],{duration:1800+Math.random()*1800,fill:'forwards'}).finished.then(()=>b.remove());
+  }
+}
+let flashes=0;
+$('enter').onclick=()=>{
+  $('intro').remove(); play(M.song);
+  const o={duration:5500,fill:'forwards'};
+  $('shade').animate([{opacity:.92},{opacity:.8,offset:.45},{opacity:0}],o);
+  walkTo({x:300,feet:1130,h:680},5200);
+  document.querySelectorAll('.smoke').forEach((s,i)=>s.animate([{opacity:0,transform:'none'},{opacity:.75,offset:.35},{opacity:0,transform:`translate(${i?60:-60}%,-40%) scale(1.8)`}],{duration:6000,delay:i*200}));
+  $('banner').animate([{opacity:0,transform:'scale(2)'},{opacity:1,transform:'none',offset:.15},{opacity:1,offset:.85},{opacity:0}],{duration:3000,delay:3600});
+  setTimeout(()=>{flashes=70;confetti();},3600);
+};
 
-    .btn-primary:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 40px var(--pink);
-    }
+/* The player: an original back-view figure, drawn and animated here */
+const pl=$('pl').getContext('2d'), capImg=new Image(); capImg.src=M.hat;
+let me={x:500,feet:1560,h:1150}, move=null, step=0, holding=true, seen=false;
+function walkTo(to,ms){ seen=true; return new Promise(done=>move={from:{...me},to,ms,t0:performance.now(),done}); }
+function limb(x1,y1,x2,y2,w1,w2,c,dark){
+  const a=Math.atan2(y2-y1,x2-x1), n=a+Math.PI/2, mx=(x1+x2)/2, my=(y1+y2)/2, w=Math.max(w1,w2)/2;
+  const g=pl.createLinearGradient(mx-Math.cos(n)*w,my-Math.sin(n)*w,mx+Math.cos(n)*w,my+Math.sin(n)*w);
+  g.addColorStop(0,dark);g.addColorStop(.35,c);g.addColorStop(.65,c);g.addColorStop(1,dark);
+  pl.fillStyle=g;pl.beginPath();
+  pl.arc(x1,y1,w1/2,n,n+Math.PI);pl.arc(x2,y2,w2/2,n+Math.PI,n+Math.PI*2);pl.closePath();pl.fill();
+}
+const SKIN='#8a5638',SHADE='#3f2417';
+function hand(){ const sw=move?Math.sin(step):0; return {x:me.x+me.h*.19, y:me.feet-me.h*(.47-.035*sw)}; }
+function player(){
+  pl.clearRect(0,0,1000,1250); if(!seen) return;
+  const H=me.h, sw=move?Math.sin(step):0, bob=move?Math.abs(Math.cos(step))*.014:0;
+  const X=v=>me.x+v*H, Y=v=>me.feet-(v+bob)*H, L=v=>v*H;
+  pl.fillStyle='#0007';pl.beginPath();pl.ellipse(me.x,me.feet,L(.19),L(.028),0,0,7);pl.fill();
+  for(const d of [-1,1]){
+    const up=Math.max(0,d*sw), fx=X(d*.07), fy=me.feet-L(up*.085), kx=X(d*.066), ky=Y(.27+up*.025);
+    limb(X(d*.055),Y(.5),kx,ky,L(.105),L(.07),SKIN,SHADE);
+    limb(kx,ky,fx,fy-L(.05),L(.073),L(.043),SKIN,SHADE);
+    limb(kx+(fx-kx)*.62,ky+(fy-ky)*.62,fx,fy-L(.04),L(.058),L(.046),'#f4f2f8','#9994a8');
+    limb(fx,fy-L(.035),fx,fy-L(.012),L(.075),L(.085),'#2a1650','#0c0618');
+    limb(fx-L(.022),fy-L(.004),fx+L(.022),fy-L(.004),L(.022),L(.022),'#fff','#bbb');
+    limb(X(d*.052),Y(.52),X(d*.067),Y(.315+up*.02),L(.135),L(.108),'#9a1a55','#3a0c46');
+  }
+  for(const d of [-1,1]){
+    const s=d*sw, sx=X(d*.142), sy=Y(.775), ex=X(d*.19), ey=Y(.625+s*.012), hx=X(d*.19), hy=Y(.47-s*.035);
+    limb(sx,sy,ex,ey,L(.078),L(.05),SKIN,SHADE);
+    limb(ex,ey,hx,hy,L(.054),L(.033),SKIN,SHADE);
+    limb(hx,hy,hx,hy+L(.035),L(.043),L(.028),SKIN,SHADE);
+  }
+  limb(X(0),Y(.84),X(0),Y(.89),L(.075),L(.062),SKIN,SHADE);
+  /* jersey */
+  const g=pl.createLinearGradient(0,Y(.83),0,Y(.49));g.addColorStop(0,'#6a1fc2');g.addColorStop(.55,'#8c1c8f');g.addColorStop(1,'#c4122f');
+  const shape=()=>{pl.beginPath();pl.moveTo(X(-.065),Y(.835));pl.quadraticCurveTo(X(0),Y(.81),X(.065),Y(.835));pl.lineTo(X(.125),Y(.815));
+    pl.bezierCurveTo(X(.095),Y(.74),X(.11),Y(.7),X(.15),Y(.69));pl.quadraticCurveTo(X(.105),Y(.6),X(.118),Y(.49));
+    pl.quadraticCurveTo(X(0),Y(.47),X(-.118),Y(.49));pl.quadraticCurveTo(X(-.105),Y(.6),X(-.15),Y(.69));
+    pl.bezierCurveTo(X(-.11),Y(.7),X(-.095),Y(.74),X(-.125),Y(.815));pl.closePath();};
+  shape();pl.fillStyle=g;pl.fill();
+  const sh=pl.createLinearGradient(X(-.15),0,X(.15),0);sh.addColorStop(0,'#0009');sh.addColorStop(.3,'#0000');sh.addColorStop(.45,'#ffffff1c');sh.addColorStop(.7,'#0000');sh.addColorStop(1,'#0009');
+  shape();pl.fillStyle=sh;pl.fill();pl.strokeStyle='#fff';pl.lineWidth=L(.006);pl.stroke();
+  pl.fillStyle='#fff';pl.textAlign='center';
+  pl.font=`900 ${L(.05)}px Arial`;pl.fillText('ASHER',me.x,Y(.73),L(.19));
+  pl.font=`900 ${L(.135)}px Arial`;pl.fillText('24',me.x,Y(.595),L(.19));
+  /* head from behind */
+  for(const d of [-1,1]) limb(X(d*.058),Y(.915),X(d*.06),Y(.9),L(.022),L(.018),SKIN,SHADE);
+  limb(X(0),Y(.93),X(0),Y(.9),L(.122),L(.102),'#1c1310','#050303');
+  if(holding&&capImg.complete){const h=hand();pl.drawImage(capImg,h.x-L(.06),h.y,L(.12),L(.12)*capImg.height/capImg.width);}
+}
+(function run(t=0){
+  if(move){
+    const k=Math.min(Math.max((t-move.t0)/move.ms,0),1), e=k<.85?k/.925:1-(1-k)*(1-k)/(.15*1.85);
+    for(const p of ['x','feet','h']) me[p]=move.from[p]+(move.to[p]-move.from[p])*e;
+    step=k*move.ms/1000*6.2;
+    if(k===1){const d=move.done;move=null;d();}
+  }
+  player(); requestAnimationFrame(run);
+})();
 
-    /* ================= TOP JUMBOTRON HUD ================= */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 7, 22, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-neon);
-      padding: 12px 20px;
-    }
+/* Hat: the player walks over and hands the cap to me */
+let given=false,busy=false;
+const AT_ME={left:'71.8%',top:'59%',width:'9%',height:'4.6%'};
+$('handover').onclick=async()=>{
+  if(busy||move||!seen) return; busy=true;
+  if(given){ $('hat').getAnimations().forEach(a=>a.cancel()); given=false; holding=true; busy=false; $('handover').textContent='Hand over the cap'; return; }
+  await walkTo({x:455,feet:1120,h:660},1900);
+  const h=hand(), from={left:(h.x-40)/10+'%',top:h.y/12.5+'%',width:'8%',height:'4.5%',opacity:1};
+  holding=false;
+  await $('hat').animate([from,{left:'57%',top:'50%',width:'11%',height:'7%',opacity:1,transform:'rotate(200deg)'},{...AT_ME,opacity:1,transform:'rotate(360deg)'}],{duration:1300,easing:'ease-in-out',fill:'forwards'}).finished;
+  given=true; confetti();
+  await walkTo({x:300,feet:1130,h:680},1900);
+  busy=false; $('handover').textContent='Give the cap back';
+};
 
-    .hud-bar {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+/* Shooting: drag the ball up and let go */
+const fx=$('fx').getContext('2d'), START={x:500,y:1130};
+let drag=null,shot=null,score=0;
+const point=e=>{const r=$('fx').getBoundingClientRect();return{x:(e.clientX-r.left)*1000/r.width,y:(e.clientY-r.top)*1250/r.height};};
+const aim=(a,b)=>({x:500+(b.x-a.x)*1.2, y:500+(330-(a.y-b.y))*1.1});
+const arc=(t,k)=>({x:500+(t.x-500)*k, y:START.y+(t.y-START.y)*k-Math.sin(k*Math.PI)*300, r:68-k*42});
+$('fx').onpointerdown=e=>{ if(shot) return; drag={a:point(e),b:point(e)}; $('fx').setPointerCapture(e.pointerId); };
+$('fx').onpointermove=e=>{ if(drag) drag.b=point(e); };
+$('fx').onpointercancel=()=>drag=null;
+$('fx').onpointerup=e=>{
+  if(!drag) return; const a=drag.a,b=point(e); drag=null;
+  if(a.y-b.y<60) return;
+  const t=aim(a,b);
+  shot={t,t0:performance.now(),good:Math.abs(t.x-500)<40&&Math.abs(t.y-500)<55};
+};
+function ball(p,spin){
+  fx.save();fx.translate(p.x,p.y);fx.rotate(spin);const r=p.r;
+  const g=fx.createRadialGradient(-r/3,-r/3,2,0,0,r);g.addColorStop(0,'#ff4a55');g.addColorStop(1,'#6b000b');
+  fx.fillStyle=g;fx.beginPath();fx.arc(0,0,r,0,7);fx.fill();
+  fx.strokeStyle='#1a0000';fx.lineWidth=r*.05;
+  fx.beginPath();fx.moveTo(-r,0);fx.lineTo(r,0);fx.moveTo(0,-r);fx.lineTo(0,r);fx.stroke();
+  fx.beginPath();fx.ellipse(-r*1.05,0,r*.75,r*.72,0,-1.25,1.25);fx.stroke();
+  fx.beginPath();fx.ellipse(r*1.05,0,r*.75,r*.72,0,1.9,4.38);fx.stroke();
+  fx.fillStyle='#fff';fx.font=`bold ${r*.28}px Arial`;fx.textAlign='center';fx.fillText('m_r! hxnter',0,-r*.25);fx.restore();
+}
+function finish(){
+  if(shot.good){
+    $('score').textContent=++score; flashes=40;
+    $('msg').textContent=score<10?`SWISH! ${10-score} to go.`:'10 points! Quiz unlocked 🔓';
+    if(score===10){ confetti(); unlock('quizBox'); }
+  } else $('msg').textContent=shot.t.y>555?'Short. Swipe a bit further.':shot.t.y<445?'Too strong. Swipe a bit less.':'Just wide. Swipe straighter.';
+  shot=null;
+}
+(function loop(t=0){
+  fx.clearRect(0,0,1000,1250);
+  if(flashes>0){flashes--; if(Math.random()<.5){fx.fillStyle='#fff';fx.beginPath();fx.arc(Math.random()*1000,250+Math.random()*420,3+Math.random()*5,0,7);fx.fill();}}
+  if(drag){ const to=aim(drag.a,drag.b); fx.fillStyle='#fffc'; for(let k=.08;k<.66;k+=.07){const p=arc(to,k);fx.beginPath();fx.arc(p.x,p.y,7,0,7);fx.fill();} }
+  if(shot){
+    const k=(t-shot.t0)/1100;
+    if(k<1) ball(arc(shot.t,Math.max(k,0)),k*9);
+    else if(shot.good&&k<1.35) ball({x:shot.t.x,y:shot.t.y+(k-1)*330,r:26},9);
+    else finish();
+  } else ball({...START,r:68},0);
+  requestAnimationFrame(loop);
+})();
 
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 42, 133, 0.16);
-      border: 1px solid var(--pink);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.8rem;
-      letter-spacing: 1.5px;
-    }
+function unlock(id){ $(id).classList.remove('locked'); setTimeout(()=>$(id).scrollIntoView({behavior:'smooth'}),900); }
 
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ff2a85;
-      box-shadow: 0 0 10px #ff2a85;
-      animation: pulse 1.3s infinite;
-    }
+/* Quiz */
+const quiz=[
+ {q:'A sport we love',a:'Basketball',hint:'one word'},
+ {q:'The day we became best friends',a:'21 11 26',hint:'dd mm yy'},
+ {q:'First thing you said to me',a:'Ndonakirwa newe',hint:'your answer'},
+ {q:'My bsf emojis',a:'🩵🥶',hint:'emojis'}
+];
+const clean=v=>v.toLowerCase().replace(/[\s\/.\-\uFE0F]/g,'');
+let n=0;
+function ask(note=''){
+  const box=$('opts'); box.innerHTML='';
+  const item=quiz[n];
+  if(!item){ $('q').textContent='All correct ♡ Documentary unlocked 🔓'; confetti(); unlock('docBox'); return; }
+  $('q').textContent=note+item.q;
+  const f=document.createElement('input'); f.className='answer'; f.placeholder=item.hint;
+  const b=document.createElement('button'); b.textContent='Answer';
+  b.onclick=()=>{
+    if(!clean(f.value)) return;
+    if(clean(f.value).replace(/2026$/,'26')!==clean(item.a)) return ask('Try again: ');
+    n++; ask();
+  };
+  f.onkeydown=e=>{ if(e.key==='Enter') b.click(); };
+  box.append(f,b);
+}
+ask();
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
+/* Documentary, then photo booth with mixtape */
+const video=$('video');
+if(DOCUMENTARY){ video.src=DOCUMENTARY; $('vmsg').textContent=''; $('next').hidden=true; }
+$('vfile').onchange=e=>{ if(e.target.files[0]){ video.src=URL.createObjectURL(e.target.files[0]); $('vmsg').textContent=''; $('next').hidden=true; } };
+video.onplay=()=>audio.pause();
+let mixtape=MIXTAPE;
+function booth(){
+  if(!$('boothBox').classList.contains('locked')) return;
+  video.pause(); audio.pause(); unlock('boothBox');
+  if(mixtape){ play(mixtape); $('mmsg').textContent='🎧 Mixtape playing'; }
+}
+video.onended=booth; $('next').onclick=booth;
+$('mfile').onchange=e=>{ if(e.target.files[0]){ mixtape=URL.createObjectURL(e.target.files[0]); play(mixtape); $('mmsg').textContent='🎧 Mixtape playing'; } };
+HIS_PHOTOS.forEach((src,i)=>{
+  const l=document.createElement('label'); l.className='ph';
+  l.innerHTML=src?`<img src="${src}" alt="">`:`<span>His photo ${i+1}</span>`;
+  l.insertAdjacentHTML('beforeend','<input type="file" accept="image/*">');
+  l.querySelector('input').onchange=e=>{ if(!e.target.files[0]) return; const img=document.createElement('img'); img.src=URL.createObjectURL(e.target.files[0]); l.querySelector('img,span').replaceWith(img); };
+  $('booth').append(l);
+});
 
-    .scoreboard-pill {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: #160d2c;
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      padding: 6px 18px;
-      border-radius: 12px;
-      font-family: 'Anton', sans-serif;
-      letter-spacing: 1.5px;
-      font-size: 1.15rem;
-    }
-
-    .scoreboard-pill .jersey-num {
-      color: var(--pink);
-    }
-
-    .music-player {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(36, 16, 66, 0.85);
-      border: 1px solid var(--border-neon);
-      padding: 6px 14px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-    }
-
-    .music-btn {
-      background: var(--pink);
-      border: none;
-      color: #fff;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: bold;
-      display: grid;
-      place-items: center;
-    }
-
-    /* ================= MAIN ARENA GRID ================= */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-
-    .banner-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .banner-header h1 {
-      font-family: 'Permanent Marker', cursive;
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      color: #fff;
-      text-shadow: 0 0 18px var(--pink-glow);
-    }
-
-    .banner-header h1 span {
-      color: var(--pink);
-    }
-
-    .arena-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr 1fr;
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 960px) {
-      .arena-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-neon);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(124, 58, 237, 0.14);
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* ================= PLAYER & VIP CARDS ================= */
-    .player-spotlight {
-      text-align: center;
-      position: relative;
-    }
-
-    .avatar-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      max-height: 360px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid var(--pink);
-      box-shadow: 0 0 24px rgba(255, 42, 133, 0.35);
-      background: #1a1033;
-      margin-bottom: 14px;
-    }
-
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .jersey-badge {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(9, 6, 18, 0.85);
-      border: 1px solid var(--pink);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-family: 'Anton', sans-serif;
-      font-size: 1.2rem;
-      letter-spacing: 1px;
-    }
-
-    .hat-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--pink);
-      background: rgba(255, 42, 133, 0.15);
-      color: #fff;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .hat-btn:hover {
-      background: rgba(255, 42, 133, 0.32);
-      transform: translateY(-2px);
-    }
-
-    .vip-tag {
-      display: inline-block;
-      background: var(--pink);
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      box-shadow: 0 0 14px var(--pink-glow);
-    }
-
-    /* ================= BASKETBALL MINI-GAME ================= */
-    .court-card {
-      text-align: center;
-    }
-
-    .court-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 1.65rem;
-      letter-spacing: 1.5px;
-      color: #fff;
-    }
-
-    .court-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      margin-bottom: 12px;
-    }
-
-    #hoop-canvas {
-      width: 100%;
-      height: 350px;
-      background: radial-gradient(circle at 50% 25%, #2b1554 0%, #100921 80%);
-      border-radius: 16px;
-      border: 1.5px solid rgba(255, 42, 133, 0.4);
-      cursor: grab;
-      touch-action: none;
-      display: block;
-    }
-
-    #hoop-canvas:active {
-      cursor: grabbing;
-    }
-
-    .score-progress {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--purple), var(--pink));
-      transition: width 0.3s ease;
-    }
-
+/* Perfect timing */
+let start=null,tick;
+$('timer').onclick=()=>{
+  if(start===null){ start=performance.now(); $('timer').textContent='STOP'; tick=setInterval(()=>$('clock').textContent=((performance.now()-start)/1000).toFixed(2),30); return; }
+  clearInterval(tick); const s=(performance.now()-start)/1000, off=Math.abs(s-5);
+  $('clock').textContent=s.toFixed(2); start=null; $('timer').textContent='TRY AGAIN';
+  $('tmsg').textContent=off<.1?'BUZZER BEATER! 🔥':off<.4?'So close!':'Missed it. Go again.';
+};
+</script>
+</body>
+</html>
