@@ -229,30 +229,9 @@ h1 {
 
 .leg.left { left: 29px; }
 .leg.right { right: 29px; }
-
-.ball {
-  position: absolute;
-  right: 16%;
-  bottom: 47px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #e97832;
-  border: 3px solid #542315;
-  box-shadow: 0 0 15px #ff8a38;
-  animation: bounce 1s infinite alternate;
-}
-
-.ball::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-left: 2px solid #542315;
-  border-right: 2px solid #542315;
-  border-radius: 50%;
-}
-
+<div class="ball">
+  <span>m_r!<br>hxnter</span>
+</div>
 @keyframes bounce {
   from { transform: translateY(0) rotate(0deg); }
   to { transform: translateY(-35px) rotate(180deg); }
