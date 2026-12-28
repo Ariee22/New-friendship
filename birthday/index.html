@@ -1,93 +1,416 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asher Championship</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asher | Championship Night</title>
+
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 18px;
-    color: white;
-    background: #090812;
-    font-family: Arial, sans-serif;
-    text-align: center;
-  }
-  main { max-width: 700px; margin: auto; }
-  h1 { color: #ff4b9b; }
-  .arena {
-    position: relative;
-    height: min(72vh, 760px);
-    min-height: 420px;
-    overflow: hidden;
-    border: 3px solid #8b3dff;
-    border-radius: 14px;
-    background:
-      radial-gradient(ellipse at 50% 25%, #fff9 0 1px, transparent 3px) 0 0/22px 22px,
-      linear-gradient(180deg, #17132c 0%, #35224c 42%, #a65235 43%, #e2a45f 62%, #61351f 100%);
-  }
-  .lights {
-    position: absolute; inset: 0 0 45%;
-    background: radial-gradient(ellipse at 50% 0%, #fff9, transparent 60%);
-  }
-  .crowd {
-    position: absolute; left: 0; right: 0; top: 24%; height: 25%;
-    background: repeating-linear-gradient(90deg,#251c36 0 8px,#57415e 8px 13px,#1c1830 13px 20px);
-    opacity: .9;
-  }
-  .court {
-    position: absolute; left: -10%; right: -10%; bottom: -22%;
-    height: 48%; border: 4px solid #ffe0a1; border-radius: 50%;
-    background: repeating-linear-gradient(90deg,#b66d39 0 25px,#c98246 25px 50px);
-  }
-  .scoreboard {
-    position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
-    padding: 10px 18px; border: 2px solid #ff4b9b; border-radius: 8px;
-    background: #080710e8; font-weight: 900; letter-spacing: 2px;
-  }
-  .player {
-    position: absolute; bottom: 7%; left: 50%; transform: translateX(-50%);
-    width: 38%; height: 55%; min-width: 170px;
-  }
-  .head {
-    position: absolute; top: 0; left: 37%; width: 26%; aspect-ratio: 1;
-    border-radius: 50%; background: #bd805f; border: 3px solid #211625;
-  }
-  .body {
-    position: absolute; top: 23%; left: 10%; width: 80%; height: 68%;
-    background: linear-gradient(90deg,#7028d8,#d51f48);
-    border: 4px solid white; border-radius: 28px 28px 18px 18px;
-    box-shadow: 0 0 20px #b45cff88;
-  }
-  .name { margin-top: 18%; font-weight: 900; font-size: clamp(14px,3vw,24px); }
-  .number { font-size: clamp(48px,11vw,88px); font-weight: 900; line-height: 1; }
-  .legs {
-    position: absolute; bottom: 0; left: 25%; width: 50%; height: 14%;
-    background: linear-gradient(90deg,#222 0 43%,transparent 43% 57%,#222 57%);
-  }
-  p { color: #ddd; }
+ 
+body {
+  margin: 0;
+  background: #090510;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #180b29;
+  border-bottom: 3px solid #ed174c;
+}
+
+.hero {
+  min-height: 700px;
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10,3,20,.88),
+      rgba(30,0,45,.25)
+    ),
+    url("assets/arena.jpg") center center / cover no-repeat;
+}
+
+.kicker {
+  color: #ff315e;
+  letter-spacing: 4px;
+}
+
+h1 {
+  color: white;
+  text-shadow: 0 0 25px #a020f0;
+}
+
+.scoreboard {
+  background: rgba(20,5,35,.94);
+  border-left: 5px solid #ed174c;
+  box-shadow: 0 0 25px #8a16d455;
+}
+
+.photo-card {
+  background: #1b0d2b;
+  border: 1px solid #a52bdb;
+}
+
+.photo-card h3 {
+  color: #ff315e;
+}
+
+section {
+  background: #0d0716;
+  border-bottom: 1px solid #64218a;
+}
+
+button {
+  background: #ed174c;
+  color: white;
+}
+
+.ball {
+  background: #ed174c;
+  box-shadow: 0 0 25px #ed174c;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080a10;color:white;
+  font-family:Arial,Helvetica,sans-serif;
+}
+button{
+  border:0;border-radius:7px;padding:13px 19px;
+  background:#e5b83f;color:#111;font-weight:900;
+  cursor:pointer;margin:5px;
+}
+button:active{transform:scale(.97)}
+header{
+  padding:13px 18px;background:#10141e;
+  border-bottom:2px solid #d9ad39;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
+}
+.logo{font-weight:1000;letter-spacing:2px}
+.live{color:#ff4444;font-size:12px;font-weight:bold}
+.hero{
+  min-height:570px;position:relative;overflow:hidden;
+  background:
+   linear-gradient(90deg,rgba(3,5,12,.93),rgba(3,5,12,.35)),
+   url("assets/arena.jpg") center/cover,
+   radial-gradient(ellipse at center,#555 0%,#151923 70%);
+}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#080a10,transparent 48%);
+}
+.hero-content{
+  position:relative;z-index:2;padding:55px 7% 35px;
+  max-width:900px;
+}
+.kicker{color:#e9bd4b;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(42px,9vw,88px);line-height:.9;margin:18px 0}
+.subtitle{color:#ddd;font-size:14px;letter-spacing:2px}
+.scoreboard{
+  margin:25px 0;padding:15px;background:rgba(8,10,16,.88);
+  border-left:4px solid #e7bb45;max-width:470px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.scoreboard strong{font-size:23px}
+.player-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:15px;
+  max-width:850px;margin-top:25px;
+}
+.photo-card{
+  background:#111722;border:1px solid #333b49;
+  padding:10px;min-width:0;
+}
+.photo-card img{
+  display:block;width:100%;height:240px;
+  object-fit:contain;background:#080a10;
+}
+.photo-card h3{margin:10px 0 3px;color:#e8bc48}
+.photo-card p{font-size:12px;color:#bbb;margin:0}
+section{padding:35px 7%;border-bottom:1px solid #252b36}
+.section-title{font-size:26px;margin:0 0 8px}
+.muted{color:#aeb5c2;font-size:14px;line-height:1.6}
+.panel{
+  background:#111722;border:1px solid #30394a;
+  border-radius:10px;padding:18px;margin-top:15px;
+}
+.cap-stage{
+  min-height:150px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#171d2a,#080a10);
+  border-radius:10px;margin-top:15px;
+  display:flex;align-items:center;justify-content:space-around;
+}
+.cap-stage img{
+  width:95px;height:75px;object-fit:contain;
+  transition:transform 1.2s ease;
+}
+.cap-stage.moving img{transform:translateX(65px) rotate(12deg)}
+.ball{
+  width:72px;height:72px;border-radius:50%;
+  background:#e60026;border:4px solid #111;
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:12px;font-weight:1000;
+  text-align:center;line-height:1.1;
+  margin:20px auto;
+  box-shadow:0 0 18px #e6002670;
+}
+.challenge{text-align:center}
+#result,#quizResult{color:#f1c34d;font-weight:bold;min-height:24px}
+#timer{font-size:38px;font-weight:1000;color:#e8bd4b}
+footer{text-align:center;padding:30px;color:#888;font-size:12px}
+@media(max-width:600px){
+ .player-layout{grid-template-columns:1fr}
+ .photo-card img{height:280px}
+ .hero{min-height:650px}
+ .hero-content{padding:40px 6%}
+}
 </style>
 </head>
+
 <body>
+
+<header>
+  <div class="logo">ASHER SPORTS NETWORK</div>
+  <div class="live">● LIVE BROADCAST</div>
+</header>
+
 <main>
-  <h1>Happy Birthday, Asher!</h1>
-  <div class="arena">
-    <div class="lights"></div>
-    <div class="crowd"></div>
-    <div class="scoreboard">ASHER&nbsp; 24 &nbsp; LIVE</div>
-    <div class="court"></div>
-    <div class="player" aria-label="Stationary player wearing an ASHER 24 jersey">
-      <div class="head"></div>
-      <div class="body">
-        <div class="name">ASHER</div>
-        <div class="number">24</div>
-      </div>
-      <div class="legs"></div>
-    </div>
+<div class="hero">
+ <div class="hero-content">
+  <div class="kicker">TONIGHT'S MAIN EVENT</div>
+  <h1>ASHER'S<br>CHAMPIONSHIP<br>NIGHT</h1>
+  <div class="subtitle">ONE PLAYER. ONE NIGHT. ONE LEGEND.</div>
+
+  <div class="scoreboard">
+   <div><small>HOME</small><br><strong>ASHER 24</strong></div>
+   <div style="text-align:right">
+    <small>THE OCCASION</small><br><strong>HIS DAY</strong>
+   </div>
   </div>
-  <p>Stationary player • Purple and red jersey • Quiz removed</p>
+
+  <button onclick="startEntrance()">▶ START THE ENTRANCE</button>
+  <button onclick="document.getElementById('challenge').scrollIntoView({behavior:'smooth'})">
+   GO TO THE COURT
+  </button>
+
+  <div class="player-layout">
+   <div class="photo-card">
+    <img src="assets/asher.jpg" alt="Asher's original portrait">
+    <h3>PLAYER 24 · ASHER</h3>
+    <p>THE MAIN CHARACTER TONIGHT</p>
+   </div>
+   <div class="photo-card">
+    <img src="assets/you.jpg" alt="Original courtside photo">
+    <h3>COURTSIDE GUEST</h3>
+    <p>THE PERSON HE LOOKS FOR IN THE CROWD</p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section>
+ <h2 class="section-title">THE COURTSIDE MOMENT</h2>
+ <p class="muted">
+  The game pauses. Asher spots you in the audience.
+  He walks over, takes off his cap and gives it to you,
+  then heads back to the court.
+ </p>
+
+ <div class="cap-stage" id="capStage">
+  <div style="text-align:center">
+   <strong>PLAYER 24</strong><br>
+   <small class="muted">ASHER</small>
+  </div>
+  <img src="assets/cap.png" alt="Asher's original cap">
+  <div style="text-align:center">
+   <strong>COURTSIDE</strong><br>
+   <small class="muted">YOUR SEAT</small>
+  </div>
+ </div>
+ <div style="text-align:center">
+  <button onclick="handoverCap()">PLAY THE CAP HANDOVER</button>
+ </div>
+</section>
+
+<section id="challenge">
+ <h2 class="section-title">THE BASKETBALL CHALLENGE</h2>
+ <p class="muted">Complete the free-throw and timing challenges.
+ Reach 10 points to unlock the next stage.</p>
+
+ <div class="ball">m_r!<br>hxnter</div>
+
+ <div class="panel challenge">
+  <h3>CHALLENGE 1 · FREE THROW</h3>
+  <p class="muted">Tap the button to take your shot.</p>
+  <button onclick="freeThrow()">SHOOT</button>
+  <p id="score">SCORE: 0 / 10</p>
+  <p id="result"></p>
+ </div>
+
+ <div class="panel challenge">
+  <h3>CHALLENGE 2 · TIMING TEST</h3>
+  <p class="muted">Start the timer. Stop it when it reaches 5 seconds.</p>
+  <div id="timer">0.0</div>
+  <button onclick="startTimer()">START</button>
+  <button onclick="stopTimer()">STOP</button>
+  <p id="timingResult"></p>
+ </div>
+</section>
+
+<section id="quiz" style="display:none">
+ <h2 class="section-title">THE BESTIE QUIZ</h2>
+ <p class="muted">Get all four questions right to unlock the documentary.</p>
+ <div class="panel">
+  <div id="question"></div>
+  <div id="answers"></div>
+  <p id="quizResult"></p>
+ </div>
+</section>
+
+<section id="documentary" style="display:none">
+ <h2 class="section-title">THE FRIENDSHIP DOCUMENTARY</h2>
+ <p class="muted">The story behind the memories.</p>
+ <div class="panel">
+  <video id="friendshipVideo" controls playsinline
+   style="width:100%;max-height:400px">
+   <source src="assets/Friendship.mp4" type="video/mp4">
+  </video>
+  <p class="muted">Add your documentary video as assets/Friendship.mp4.</p>
+  <button onclick="document.getElementById('photobooth').style.display='block'">
+   UNLOCK PHOTO BOOTH
+  </button>
+ </div>
+</section>
+
+<section id="photobooth" style="display:none">
+ <h2 class="section-title">THE PHOTO BOOTH</h2>
+ <p class="muted">A little collection of your favourite memories.</p>
+ <div class="player-layout">
+  <div class="photo-card"><img src="assets/you.jpg" alt="Your photo"></div>
+  <div class="photo-card"><img src="assets/asher.jpg" alt="Asher's photo"></div>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">THE FINAL BUZZER</h2>
+ <div class="panel" style="text-align:center">
+  <h1 style="font-size:38px;color:#e8bd4b">HAPPY BIRTHDAY, ASHER!</h1>
+  <p class="muted">Some people make ordinary days unforgettable.
+   Tonight, the whole arena is yours.</p>
+  <strong>24 · THE CHAMPION</strong>
+ </div>
+</section>
 </main>
+
+<footer>ASHER'S CHAMPIONSHIP NIGHT · MADE FOR THE MEMORIES</footer>
+
+<audio id="entranceMusic" src="assets/ahh-yeah.mp3" preload="auto"></audio>
+
+<script>
+let points=0;
+let timerStart=0;
+let timerInterval=null;
+let quizIndex=0;
+let correctAnswers=0;
+
+function startEntrance(){
+ const music=document.getElementById("entranceMusic");
+ music.play().catch(()=>{
+  alert("Tap again to allow the entrance music to play.");
+ });
+}
+
+function handoverCap(){
+ const stage=document.getElementById("capStage");
+ stage.classList.toggle("moving");
+}
+
+function updateScore(){
+ document.getElementById("score").textContent="SCORE: "+points+" / 10";
+ if(points>=10){
+  document.getElementById("result").textContent=
+   "CHALLENGE COMPLETE! THE BESTIE QUIZ IS UNLOCKED.";
+  document.getElementById("quiz").style.display="block";
+  showQuestion();
+ }
+}
+
+function freeThrow(){
+ if(points>=10)return;
+ const scored=Math.random()>.35;
+ if(scored){
+  points++;
+  document.getElementById("result").textContent="BUCKET! +1 POINT";
+ }else{
+  document.getElementById("result").textContent="MISSED! TRY AGAIN";
+ }
+ updateScore();
+}
+
+function startTimer(){
+ if(timerInterval)return;
+ timerStart=Date.now();
+ timerInterval=setInterval(()=>{
+  let seconds=(Date.now()-timerStart)/1000;
+  document.getElementById("timer").textContent=seconds.toFixed(1);
+ },50);
+}
+
+function stopTimer(){
+ if(!timerInterval)return;
+ clearInterval(timerInterval);
+ timerInterval=null;
+ let seconds=(Date.now()-timerStart)/1000;
+ let difference=Math.abs(seconds-5);
+ document.getElementById("timingResult").textContent=
+  difference<0.5?"PERFECT TIMING!":"You stopped at "+seconds.toFixed(2)+" seconds.";
+}
+
+const questions=[
+ {q:"Which player is the star of tonight?",a:["Asher","The referee","The coach"],c:0},
+ {q:"What number is on Asher's jersey?",a:["10","24","99"],c:1},
+ {q:"What happens at courtside?",a:["He gives you his cap","He leaves the arena","He changes teams"],c:0},
+ {q:"What does completing the quiz unlock?",a:["A new team","The friendship documentary","A new stadium"],c:1}
+];
+
+function showQuestion(){
+ if(quizIndex>=questions.length){
+  document.getElementById("question").textContent="QUIZ COMPLETE!";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("quizResult").textContent=
+   "YOU GOT "+correctAnswers+" OUT OF 4!";
+  if(correctAnswers===4){
+   document.getElementById("documentary").style.display="block";
+   document.getElementById("quizResult").textContent=
+    "PERFECT SCORE! THE DOCUMENTARY IS UNLOCKED!";
+  }
+  return;
+ }
+ const item=questions[quizIndex];
+ document.getElementById("question").textContent=item.q;
+ const answers=document.getElementById("answers");
+ answers.innerHTML="";
+ item.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.textContent=answer;
+  button.onclick=()=>answerQuestion(index);
+  answers.appendChild(button);
+ });
+}
+
+function answerQuestion(choice){
+ if(choice===questions[quizIndex].c){
+  correctAnswers++;
+  document.getElementById("quizResult").textContent="CORRECT!";
+ }else{
+  document.getElementById("quizResult").textContent=
+   "Not quite! Try the next one.";
+ }
+ quizIndex++;
+ setTimeout(showQuestion,700);
+}
+</script>
 </body>
 </html>
